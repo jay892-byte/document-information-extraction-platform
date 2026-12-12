@@ -1,1 +1,0 @@
-# document-information-extraction-platform
