@@ -1,0 +1,42 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Equipment Information Extraction",
+    "description": "设备故障及检修文档信息抽取规范",
+    "type": "object",
+    "properties": {
+        "equipment_name": {
+            "type": ["string", "null"],
+            "description": "发生故障或接受检修的设备名称"
+        },
+        "fault_phenomenon": {
+            "type": ["string", "null"],
+            "description": "设备实际发生的故障现象"
+        },
+        "fault_cause": {
+            "type": ["string", "null"],
+            "description": "原文明确确认的故障原因"
+        },
+        "treatment": {
+            "type": ["string", "null"],
+            "description": "已经实际执行的处理措施"
+        },
+        "treatment_time": {
+            "type": ["string", "null"],
+            "format": "date",
+            "description": "实际执行处理措施的日期，格式为YYYY-MM-DD"
+        },
+        "treatment_result": {
+            "type": ["string", "null"],
+            "description": "设备处理后的实际结果"
+        }
+    },
+    "required": [
+        "equipment_name",
+        "fault_phenomenon",
+        "fault_cause",
+        "treatment",
+        "treatment_time",
+        "treatment_result"
+    ],
+    "additionalProperties": false
+}

@@ -1,0 +1,113 @@
+# 自动标注模型
+annotation_model:
+
+  provider: zhipu
+
+  model_name: glm-4-flash-250414
+
+  api_key_env: ZHIPU_API_KEY
+
+  base_url_env: ZHIPU_BASE_URL
+
+  default_base_url: https://open.bigmodel.cn/api/paas/v4/
+
+  temperature: 0.1
+
+  max_tokens: 4096
+
+  timeout: 120
+
+  max_workers: 1
+
+  max_retries: 3
+
+  request_interval: 3
+
+  retry_base_delay: 15
+
+  retry_max_delay: 120
+
+
+# ==========================================
+# 事件候选样本构建
+# ==========================================
+
+candidate_generation:
+
+  max_window_length: 8000
+
+  overlap_units: 8
+
+  selection_method: llm_event_identification
+
+  preserve_original_text: true
+
+  check_overlapping_events: true
+
+
+
+# 基础业务模型
+base_model:
+
+  model_name: Qwen/Qwen2.5-7B-Instruct
+
+  cache_dir: checkpoints/base_model
+
+  device_map: auto
+
+  torch_dtype: bfloat16
+
+  trust_remote_code: false
+
+
+# 模型量化配置
+quantization:
+
+  enabled: true
+
+  load_in_4bit: true
+
+  bnb_4bit_quant_type: nf4
+
+  bnb_4bit_compute_dtype: bfloat16
+
+  bnb_4bit_use_double_quant: true
+
+
+# ==========================================
+# 模型推理参数
+# ==========================================
+
+generation:
+
+  max_input_tokens: 4096
+
+  max_new_tokens: 1024
+
+  do_sample: false
+
+
+# ==========================================
+# 模型输出配置
+# ==========================================
+
+output:
+
+  format: json
+
+  schema_path: configs/extraction_schema.json
+
+  annotation_rules_path: configs/annotation_rules.json
+
+  validate_schema: true
+
+
+# ==========================================
+# 微调模型
+# ==========================================
+
+finetuned_model:
+
+  adapter_path: checkpoints/lora_adapter
+
+  enabled: false

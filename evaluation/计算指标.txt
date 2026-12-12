@@ -1,0 +1,22 @@
+1. 需要计算哪些指标？
+指标	含义
+Exact Match	六个字段全部正确的样本比例
+Precision	模型抽取的非空字段中，正确字段所占比例
+Recall	标准答案中的非空字段被正确抽取的比例
+F1-score	Precision和Recall的调和平均值
+Invalid JSON Rate	模型生成的文本无法通过严格JSON解析的比例
+Invalid Output Rate	模型输出未通过全部格式校验的比例
+Field Accuracy	所有字段的预测正确率
+Average Latency	平均模型推理耗时
+P95 Latency	95%的成功推理请求不超过的耗时
+
+
+2. Precision、Recall怎么计算？
+假设一条样本的抽取结果如下：
+字段	标准答案	模型预测	判定
+equipment_name	冷却水泵	冷却水泵	TP
+fault_phenomenon	异常振动	异常振动	TP
+fault_cause	轴承磨损	null	FN
+treatment	更换轴承	更换电机	FP + FN
+treatment_time	2025-07-15	2025-07-15	TP
+treatment_result	null	恢复正常	FP

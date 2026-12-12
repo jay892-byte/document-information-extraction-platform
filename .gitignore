@@ -1,0 +1,47 @@
+# Python缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 虚拟环境
+venv/
+.venv/
+
+# API密钥及环境变量
+.env
+.env.*
+!.env.example
+
+# IDE配置
+.vscode/
+.idea/
+
+# 模型权重及缓存
+checkpoints/
+.cache/
+*.safetensors
+*.pth
+*.pt
+*.bin
+*.gguf
+
+# 数据文件
+data/raw/
+data/processed/
+data/evaluation/
+data/training/
+data/evaluation_backup_*/
+
+# 实验结果
+results/
+logs/
+*.log
+
+# 临时文件
+*.tmp
+~$*.xlsx
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
